@@ -1,5 +1,27 @@
 # openwiki
 
+## 0.10.0
+
+### Minor Changes
+
+- [#1122](https://github.com/langchain-ai/openwiki/pull/1122) [`7807d84`](https://github.com/langchain-ai/openwiki/commit/7807d841b034add58afb9f42f76f4159b0e9b0ee) Thanks [@ewellinger](https://github.com/ewellinger)! - The `openrouter` provider honours an `OPENROUTER_BASE_URL` override, so it can target a regional endpoint such as `https://us.openrouter.ai/api/v1`. `--debug` OpenRouter request capture follows the overridden URL. The default endpoint is unchanged.
+
+### Patch Changes
+
+- [#1110](https://github.com/langchain-ai/openwiki/pull/1110) [`0854a19`](https://github.com/langchain-ai/openwiki/commit/0854a190d20e1cdef060505090b090575daa9c9d) Thanks [@MohammedAlkindi](https://github.com/MohammedAlkindi)! - Add `OPENWIKI_MAX_INPUT_TOKENS`, an estimated prompt budget for repository planner and page workers on update and init. When a worker's transcript exceeds it, tool results from earlier turns are cut to their first 2,000 characters, oldest first, until it fits.
+
+- [#1241](https://github.com/langchain-ai/openwiki/pull/1241) [`4c3c111`](https://github.com/langchain-ai/openwiki/commit/4c3c111b7b6046da119df6ad546f0dc9e69dd44f) Thanks [@colifran](https://github.com/colifran)! - Remind the planning worker to call submit_plan when it ends its turn in plain text before a plan was accepted, and suggest raising OPENWIKI_MAX_OUTPUT_TOKENS when a worker keeps stopping at the output-token limit.
+
+- [#600](https://github.com/langchain-ai/openwiki/pull/600) [`2e3293b`](https://github.com/langchain-ai/openwiki/commit/2e3293b983982bf4ef6282e5731bf08f9ea7c4fe) Thanks [@jkennedyvz](https://github.com/jkennedyvz)! - Use an ephemeral credential helper in the GitLab CI example so push credentials cannot persist in remote URLs or appear under shell tracing.
+
+- [#1239](https://github.com/langchain-ai/openwiki/pull/1239) [`072941f`](https://github.com/langchain-ai/openwiki/commit/072941f1e0f2e507aa9df793dcb07a63af9a99c3) Thanks [@eugeneliu-86](https://github.com/eugeneliu-86)! - Fix OpenAI-compatible streams that start without an assistant role so agent runs retain streamed text and tool calls.
+
+- [#1097](https://github.com/langchain-ai/openwiki/pull/1097) [`dcb803e`](https://github.com/langchain-ai/openwiki/commit/dcb803e9634e3d5d7361404aa4f7ee92a3e8e5ad) Thanks [@dependabot](https://github.com/apps/dependabot)! - Reject parenthesized glob patterns and grep file filters to prevent an unpatched picomatch denial of service. Use simple wildcards or separate searches instead; literal grep queries are unchanged.
+
+- [#1112](https://github.com/langchain-ai/openwiki/pull/1112) [`1a83099`](https://github.com/langchain-ai/openwiki/commit/1a8309991d41e189224492cd2e38f6f8ea2c4402) Thanks [@MohammedAlkindi](https://github.com/MohammedAlkindi)! - Tolerate filesystem backend ENOENT and missing-directory errors when skipping never-written pages or cleaning up deleted pages.
+
+- [#1219](https://github.com/langchain-ai/openwiki/pull/1219) [`9d9067a`](https://github.com/langchain-ai/openwiki/commit/9d9067a1d861970370dbe5f1336c78c14d2e6701) Thanks [@Amzp](https://github.com/Amzp)! - Recover from truncated or malformed tool calls in repository planning and page workers instead of exiting silently before `submit_plan` or `submit_page`, and surface the underlying output-limit or parse failure when retries are exhausted.
+
 ## 0.9.0
 
 ### Minor Changes
